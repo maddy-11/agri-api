@@ -4,21 +4,20 @@ After=network.target postgresql.service
 
 [Service]
 Type=simple
-User=agri-api
-Group=agri-api
-WorkingDirectory=/opt/agri-api
-EnvironmentFile=/opt/agri-api/.env
-ExecStart=/opt/agri-api/.venv/bin/uvicorn app.main:app \
-    --host 0.0.0.0 --port 9000 --proxy-headers --forwarded-allow-ips="*" \
-    --workers 4
+User=root
+Group=root
+WorkingDirectory=/home/ssbacha-agri-api/htdocs/agri-api.ssbacha.net
+EnvironmentFile=/home/ssbacha-agri-api/htdocs/agri-api.ssbacha.net/.env
+# HOST/PORT/UVICORN_WORKERS come from .env (via EnvironmentFile) — nothing is
+# hardcoded here, so changing .env and restarting the service is all that's
+# needed to move to a different port.
+ExecStart=/bin/sh -c '/home/ssbacha-agri-api/htdocs/agri-api.ssbacha.net/venv/bin/uvicorn app.main:app \
+    --host "${HOST:-0.0.0.0}" --port "${PORT:-9000}" \
+    --proxy-headers --forwarded-allow-ips="*" \
+    --workers "${UVICORN_WORKERS:-4}"'
 Restart=on-failure
 RestartSec=5
 LimitNOFILE=65536
-
-# Hardening
-NoNewPrivileges=true
-PrivateTmp=true
-ProtectSystem=full
 
 [Install]
 WantedBy=multi-user.target

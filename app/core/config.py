@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     VERSION: str = "1.0.0"
     ENVIRONMENT: str = "development"  # development | staging | production
     DEBUG: bool = False
+    HOST: str = "0.0.0.0"
+    PORT: int = 9000
     API_PREFIX: str = ""  # mobile contract uses unprefixed paths (/auth/me)
     LOG_LEVEL: str = "INFO"
     LOG_JSON: bool = False

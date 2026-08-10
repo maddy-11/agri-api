@@ -61,10 +61,11 @@ Run the API:
 .venv\Scripts\python main.py
 ```
 
-(or `.venv\Scripts\uvicorn app.main:app --reload --port 9000` if you prefer the CLI)
+Host/port come from `.env` (`HOST`, `PORT` — default `0.0.0.0:9000`). To use
+the uvicorn CLI directly instead: `.venv\Scripts\uvicorn app.main:app --reload --port %PORT%`
 
-- Swagger UI: http://localhost:9000/docs
-- Health: http://localhost:9000/health and /health/ready (checks the DB)
+- Swagger UI: http://localhost:$PORT/docs
+- Health: http://localhost:$PORT/health and /health/ready (checks the DB)
 
 Run tests (self-contained, uses in-memory SQLite, no Postgres needed):
 
