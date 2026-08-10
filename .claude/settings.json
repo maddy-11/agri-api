@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c ' *)",
+      "Bash(export PGPASSWORD=comsian11)",
+      "Bash(psql -U postgres -d \"agri-api\" -c \"\\\\dt\")",
+      "Bash(psql -U postgres -d agri-api -Atc ' *)",
+      "Bash(pip --version)",
+      "Bash(psql -U postgres -d \"agri-api\" -Atc \"select count\\(*\\) from users; select count\\(*\\) from farmer_parcels;\")",
+      "Bash(psql -U postgres -d \"agri-api\" -Atc \"select extname from pg_extension;\")",
+      "Bash(python -m venv .venv)",
+      "Bash(./.venv/Scripts/python.exe -m pip install -q -r requirements-dev.txt)",
+      "Bash(./.venv/Scripts/python.exe -m alembic upgrade head)",
+      "Bash(python -)",
+      "Bash(./.venv/Scripts/python.exe -m pytest -q)",
+      "Bash(timeout 6 ./.venv/Scripts/python.exe main.py)",
+      "Bash(nohup ./.venv/Scripts/python.exe main.py)",
+      "Bash(curl -s http://localhost:9000/health)",
+      "Bash(taskkill //F //IM python.exe //T)",
+      "Bash(pkill -f \"main.py\")",
+      "Bash(curl -s -o /dev/null -w \"health: %{http_code}\\\\n\" http://localhost:9000/health)",
+      "Bash(curl -s -o /dev/null -w \"openapi: %{http_code}\\\\n\" http://localhost:9000/openapi.json)"
+    ]
+  }
+}
