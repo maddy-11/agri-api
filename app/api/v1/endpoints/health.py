@@ -8,7 +8,7 @@ from app.api.deps import DbSession
 from app.core.config import settings
 
 logger = logging.getLogger(__name__)
-router = APIRouter(tags=["health"])
+router = APIRouter(tags=["health"], include_in_schema=False)
 
 
 @router.get("/", summary="Service banner")
